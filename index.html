@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vynzz Market</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Poppins dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon sosial media -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Kustom untuk Animasi & Warna -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Latar belakang dinamis dengan gradien ungu-biru */
+            background: #0a0a1a;
+            background: linear-gradient(135deg, #0a0a1a, #1e1b4b, #0a0a1a);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+
+        /* Animasi pergeseran gradien latar belakang */
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efek glow untuk teks judul */
+        .text-glow {
+            animation: text-glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes text-glow {
+            from { text-shadow: 0 0 5px rgba(142, 45, 226, 0.4); }
+            to { text-shadow: 0 0 20px rgba(142, 45, 226, 0.8), 0 0 30px rgba(142, 45, 226, 0.6); }
+        }
+
+        /* Animasi pulsasi tombol */
+        .btn-pulsate {
+            animation: pulsate 1.5s ease-out infinite;
+        }
+        @keyframes pulsate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Animasi fade-in saat elemen muncul */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.6, -0.05, 0.01, 0.99), transform 0.8s cubic-bezier(0.6, -0.05, 0.01, 0.99);
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in.is-visible.delay-1 { transition-delay: 0.2s; }
+        .fade-in.is-visible.delay-2 { transition-delay: 0.4s; }
+
+        /* Style tambahan untuk navbar saat di-scroll */
+        .navbar-scrolled {
+            background-color: rgba(17, 24, 39, 0.9); /* gray-900 dengan opacity */
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* Style untuk modal */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+        .modal-content.is-visible {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Style untuk galeri foto project */
+        .gallery-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+        }
+        .gallery-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 ease-in-out py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#hero" class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-blue-500">
+                Vynzz Market
+            </a>
+            
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#hero" class="text-gray-300 hover:text-violet-400 transition-colors duration-300 text-lg font-medium">Beranda</a>
+                <a href="#projects" class="text-gray-300 hover:text-violet-400 transition-colors duration-300 text-lg font-medium">Project</a>
+                <a href="#how-to-buy" class="text-gray-300 hover:text-violet-400 transition-colors duration-300 text-lg font-medium">Cara Beli</a>
+                <a href="#contact" class="text-gray-300 hover:text-violet-400 transition-colors duration-300 text-lg font-medium">Kontak</a>
+            </div>
+            
+            <!-- Tombol Menu Mobile -->
+            <button id="menu-btn" class="md:hidden text-gray-200 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-gray-800 bg-opacity-90 backdrop-blur-md">
+            <a href="#hero" class="block px-6 py-3 text-lg text-gray-200 hover:bg-gray-700 transition-colors duration-300">Beranda</a>
+            <a href="#projects" class="block px-6 py-3 text-lg text-gray-200 hover:bg-gray-700 transition-colors duration-300">Project</a>
+            <a href="#how-to-buy" class="block px-6 py-3 text-lg text-gray-200 hover:bg-gray-700 transition-colors duration-300">Cara Beli</a>
+            <a href="#contact" class="block px-6 py-3 text-lg text-gray-200 hover:bg-gray-700 transition-colors duration-300">Kontak</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center text-center px-4">
+            <div class="space-y-6">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-100 animate-slide-up text-glow">
+                    Selamat Datang Di <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-blue-500">Vynzz Market</span>.
+                </h1>
+                <p class="text-xl sm:text-2xl text-gray-400 fade-in delay-1">
+                    Solusi cepat untuk mendapatkan project web modern, responsif, dan siap digunakan.
+                    Dari Web Portofolio Interaktif hingga Web E-commerce, semua project kami dibuat dengan teknologi terbaru dan desain profesional.
+                </p>
+                <a href="#projects" class="inline-block mt-8 px-8 py-3 text-lg font-semibold text-gray-900 bg-gradient-to-r from-violet-500 to-blue-500 rounded-full shadow-lg transform transition-transform duration-300 hover:scale-105 fade-in delay-2 btn-pulsate">
+                    Lihat Project
+                </a>
+            </div>
+        </section>
+
+        <!-- Bagian Daftar Project -->
+        <section id="projects" class="py-20 px-4 bg-gray-900">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl font-bold text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-blue-500 fade-in text-glow">Project Kami</h2>
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Kartu Project akan di-generate oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Cara Beli -->
+        <section id="how-to-buy" class="py-20 px-4 bg-gray-800">
+            <div class="container mx-auto max-w-3xl text-center">
+                <h2 class="text-4xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-blue-500 fade-in text-glow">Cara Beli</h2>
+                <div class="space-y-8 text-left fade-in delay-1">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-violet-500 rounded-full flex items-center justify-center text-gray-900 font-bold">1</div>
+                        <p class="text-lg text-gray-300 leading-relaxed">Pilih project yang Anda inginkan dari daftar di atas, lalu klik kartu projectnya untuk melihat detail.</p>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-violet-500 rounded-full flex items-center justify-center text-gray-900 font-bold">2</div>
+                        <p class="text-lg text-gray-300 leading-relaxed">Di halaman detail, klik tombol **"Beli via QRIS"** untuk memunculkan kode pembayaran.</p>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 bg-violet-500 rounded-full flex items-center justify-center text-gray-900 font-bold">3</div>
+                        <p class="text-lg text-gray-300 leading-relaxed">Setelah pembayaran berhasil, klik tombol **"Konfirmasi Pembayaran"** untuk mengirim bukti pembayaran Anda melalui WhatsApp. Kami akan segera mengirimkan file projectnya.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Kontak -->
+        <section id="contact" class="py-20 px-4 bg-gray-900">
+            <div class="container mx-auto max-w-xl text-center fade-in">
+                <h2 class="text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-blue-500 text-glow">Hubungi Kami</h2>
+                <p class="text-lg text-gray-300 mb-8">Anda punya pertanyaan? Jangan ragu untuk menghubungi kami.</p>
+                <form class="space-y-6">
+                    <div>
+                        <input type="text" id="name" name="name" placeholder="Nama Anda" class="w-full bg-gray-900 border border-gray-700 rounded-lg py-3 px-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-colors duration-300">
+                    </div>
+                    <div>
+                        <input type="email" id="email" name="email" placeholder="Email Anda" class="w-full bg-gray-900 border border-gray-700 rounded-lg py-3 px-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-colors duration-300">
+                    </div>
+                    <div>
+                        <textarea id="message" name="message" rows="5" placeholder="Pesan Anda" class="w-full bg-gray-900 border border-gray-700 rounded-lg py-3 px-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-colors duration-300"></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full px-6 py-3 text-lg font-semibold text-gray-900 bg-gradient-to-r from-violet-500 to-blue-500 rounded-lg transform transition-transform duration-300 hover:scale-105">
+                            Kirim Pesan
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Ikon Media Sosial -->
+                <div class="mt-8 flex justify-center space-x-6">
+                    <a href="https://www.instagram.com/hmzz_320?igsh=MTVnc2hzcnR4NGFhbA==" class="text-gray-400 hover:text-violet-500 transition-colors duration-300 transform hover:scale-125"><i class="fab fa-instagram fa-2x"></i></a>
+                    <a href="https://wa.me/6289518119148" class="text-gray-400 hover:text-blue-400 transition-colors duration-300 transform hover:scale-125"><i class="fab fa-whatsapp fa-2x"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6 text-center text-gray-500">
+        <p>&copy; 2025 Calvin. Hak Cipta Dilindungi Undang-Undang.</p>
+    </footer>
+
+    <!-- Modal Detail Produk -->
+    <div id="product-detail-modal" class="fixed inset-0 hidden items-center justify-center z-[100] modal-overlay transition-opacity duration-300 opacity-0">
+        <div class="bg-gray-800 rounded-xl p-8 max-w-4xl w-full mx-4 shadow-2xl modal-content transform scale-95 transition-all duration-300 opacity-0">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+                <h3 id="detail-project-title" class="text-2xl font-bold text-violet-400">Judul Project</h3>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-200 transition-colors duration-300 text-3xl">&times;</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 overflow-y-auto max-h-[80vh]">
+                <!-- Galeri Foto -->
+                <div>
+                    <div id="project-gallery" class="gallery-container flex space-x-4 pb-4">
+                        <!-- Gambar akan di-generate oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Detail Deskripsi -->
+                <div class="text-gray-300 space-y-4">
+                    <p id="detail-project-description" class="text-lg">Deskripsi lengkap project.</p>
+                    <div>
+                        <h4 class="text-xl font-bold text-violet-400 mb-2">Fitur Utama:</h4>
+                        <ul id="detail-project-features" class="list-disc list-inside space-y-1 text-gray-400">
+                            <!-- Fitur akan di-generate oleh JS -->
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-violet-400 mb-2">Teknologi:</h4>
+                        <ul id="detail-project-tech" class="flex flex-wrap gap-2">
+                            <!-- Teknologi akan di-generate oleh JS -->
+                        </ul>
+                    </div>
+                    <div class="pt-4">
+                        <p class="text-xl font-bold text-violet-400">Harga: <span id="detail-project-price" class="text-2xl text-blue-400">Rp 0</span></p>
+                    </div>
+                    <button id="open-payment-modal-btn" data-project-name="" class="w-full mt-4 px-6 py-3 text-lg font-semibold text-gray-900 bg-gradient-to-r from-violet-500 to-blue-500 rounded-lg transform transition-transform duration-300 hover:scale-105">
+                        Beli via QRIS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Pembayaran QRIS -->
+    <div id="payment-modal" class="fixed inset-0 hidden items-center justify-center z-[101] modal-overlay transition-opacity duration-300 opacity-0">
+        <div class="bg-gray-800 rounded-xl p-8 max-w-md w-full mx-4 shadow-2xl modal-content transform scale-95 transition-all duration-300 opacity-0">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+                <h3 class="text-2xl font-bold text-violet-400">Pembayaran QRIS</h3>
+                <button class="close-modal-btn-qris text-gray-500 hover:text-gray-200 transition-colors duration-300 text-3xl">&times;</button>
+            </div>
+            
+            <p class="text-gray-300 mb-4">Silakan scan kode QR di bawah ini untuk membayar **<span id="qris-project-name" class="font-bold text-violet-400"></span>**.</p>
+            
+            <div class="flex justify-center my-6">
+                <!-- Placeholder untuk QRIS -->
+                <!-- Perbaikan: Mengatur lebar gambar QRIS agar tidak terlalu besar -->
+                <img src="images/qris.jpeg" alt="QRIS Code" class="rounded-lg border-2 border-violet-500 w-[250px] h-auto">
+            </div>
+            
+            <p class="text-sm text-gray-400 text-center mb-6">Pastikan nama merchant sudah benar. Setelah pembayaran, klik tombol di bawah untuk konfirmasi.</p>
+            
+            <a href="#" id="confirm-wa-btn" target="_blank" class="block w-full px-6 py-3 text-lg font-semibold text-center text-gray-900 bg-gradient-to-r from-violet-500 to-blue-500 rounded-lg transform transition-transform duration-300 hover:scale-105">
+                Konfirmasi Pembayaran via WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- JavaScript untuk Interaksi -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Data project sebagai object dengan path gambar lokal
+            // PASTIKAN GANTI PATH GAMBAR DENGAN FILE ASLI ANDA
+            const projectsData = [
+                {
+                    id: 'proj1',
+                    title: 'Portofolio V1',
+                    shortDesc: 'Portofolio sederhana, responsif, dan elegan',
+                    fullDesc: 'Web Portofolio V1 hadir dengan desain minimalis namun tetap profesional, dirancang untuk menampilkan profil, skill, dan project dengan jelas. Dibangun menggunakan HTML, CSS, dan JavaScript murni sehingga ringan dan mudah dimodifikasi. Cocok untuk freelancer, mahasiswa, atau siapa pun yang ingin memiliki identitas digital sederhana namun efektif.',
+                    price: 'Rp 2.000',
+                    previewImage: 'images/beranda-v1.jpeg',
+                    images: [
+                        'images/beranda-v1.jpeg',
+                        'images/tentang-saya-v1.jpeg',
+                        'images/projek-v1.jpeg',
+                        'images/hubungi-v1.jpeg'
+                    ],
+                    features: ['Desain responsif', 'Animasi CSS modern', 'Kode bersih dan terstruktur', 'Mobile-Friendly'],
+                    tech: ['HTML5', 'Tailwind CSS', 'JavaScript']
+                },
+                {
+                    id: 'proj2',
+                    title: 'Portofolio V2',
+                    shortDesc: 'Portofolio modern dengan animasi interaktif, mode gelap, dan tampilan premium.',
+                    fullDesc: 'Web Portofolio V2 adalah versi upgrade dari V1 dengan sentuhan desain yang lebih modern dan interaktif. Menggunakan HTML, Tailwind CSS, dan JavaScript ES6, versi ini menghadirkan animasi scroll, efek hover dinamis, mode gelap, serta galeri project yang lebih menarik. Cocok untuk profesional kreatif yang ingin tampil menonjol dan memberikan kesan premium pada profil mereka.',
+                    price: 'Rp 3.000',
+                    previewImage: 'images/beranda-v2.jpeg',
+                    images: [
+                        'images/tentang-v2.jpeg',
+                        'images/keahlian-v2.jpeg',
+                        'images/projek-v2.jpeg',
+                        'images/hubungi-v2.jpeg'
+                    ],
+                    features: ['Desain responsif', 'Animasi CSS modern', 'Kode bersih dan terstruktur', 'Mobile-Friendly'],
+                    tech: ['HTML5', 'Tailwind CSS', 'JavaScript']
+                },
+            ];
+
+            const navbar = document.getElementById('navbar');
+            const navLinks = document.querySelectorAll('nav a');
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const projectsGrid = document.getElementById('projects-grid');
+            
+            // Modal Detail Produk
+            const productDetailModal = document.getElementById('product-detail-modal');
+            const closeDetailModalBtn = productDetailModal.querySelector('.close-modal-btn');
+            const detailProjectTitle = document.getElementById('detail-project-title');
+            const detailProjectDesc = document.getElementById('detail-project-description');
+            const detailProjectFeatures = document.getElementById('detail-project-features');
+            const detailProjectTech = document.getElementById('detail-project-tech');
+            const detailProjectPrice = document.getElementById('detail-project-price');
+            const projectGallery = document.getElementById('project-gallery');
+            const openPaymentModalBtn = document.getElementById('open-payment-modal-btn');
+            
+            // Modal Pembayaran
+            const paymentModal = document.getElementById('payment-modal');
+            const closePaymentModalBtn = paymentModal.querySelector('.close-modal-btn-qris');
+            const qrisProjectName = document.getElementById('qris-project-name');
+            const confirmWaBtn = document.getElementById('confirm-wa-btn');
+
+            // --- Logika Render Project ke Halaman ---
+            projectsData.forEach(project => {
+                const projectCard = document.createElement('div');
+                projectCard.className = 'project-card bg-gray-800 rounded-xl shadow-xl overflow-hidden transform transition-transform duration-300 hover:scale-105 fade-in';
+                projectCard.setAttribute('data-id', project.id);
+                projectCard.innerHTML = `
+                    <img src="${project.previewImage}" alt="${project.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-100 mb-2">${project.title}</h3>
+                        <p class="text-gray-400 text-sm mb-4">${project.shortDesc}</p>
+                        <p class="text-violet-400 font-bold text-xl mb-4">${project.price}</p>
+                    </div>
+                `;
+                projectsGrid.appendChild(projectCard);
+
+                // Tambahkan event listener untuk membuka modal detail
+                projectCard.addEventListener('click', () => {
+                    openProductDetailModal(project);
+                });
+            });
+
+            // --- Logika Smooth Scroll & Navbar ---
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - navbar.offsetHeight,
+                            behavior: 'smooth'
+                        });
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled', 'shadow-md');
+                } else {
+                    navbar.classList.remove('navbar-scrolled', 'shadow-md');
+                }
+            });
+
+            // --- Logika Toggle Menu Mobile ---
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // --- Logika Animasi Fade-In saat elemen muncul di layar ---
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2,
+            });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+            // --- Fungsi untuk Modal Detail Produk ---
+            function openProductDetailModal(project) {
+                // Populate modal content
+                detailProjectTitle.textContent = project.title;
+                detailProjectDesc.textContent = project.fullDesc;
+                detailProjectPrice.textContent = `Harga: ${project.price}`;
+                openPaymentModalBtn.setAttribute('data-project-name', project.title);
+
+                // Populate features
+                detailProjectFeatures.innerHTML = project.features.map(feature => `<li>${feature}</li>`).join('');
+
+                // Populate technologies
+                detailProjectTech.innerHTML = project.tech.map(tech => 
+                    `<li class="bg-gray-700 text-gray-300 px-3 py-1 rounded-full text-sm">${tech}</li>`
+                ).join('');
+
+                // Populate image gallery
+                projectGallery.innerHTML = project.images.map(image => 
+                    `<img src="${image}" alt="${project.title}" class="w-64 md:w-80 h-auto rounded-lg flex-shrink-0 border-2 border-gray-700">`
+                ).join('');
+
+                // Tampilkan modal dengan animasi
+                productDetailModal.classList.remove('hidden');
+                productDetailModal.classList.add('flex', 'opacity-100');
+                setTimeout(() => {
+                    productDetailModal.querySelector('.modal-content').classList.add('is-visible');
+                }, 10);
+            }
+
+            closeDetailModalBtn.addEventListener('click', () => {
+                productDetailModal.querySelector('.modal-content').classList.remove('is-visible');
+                setTimeout(() => {
+                    productDetailModal.classList.remove('flex', 'opacity-100');
+                    productDetailModal.classList.add('hidden');
+                }, 300);
+            });
+
+            productDetailModal.addEventListener('click', (e) => {
+                if (e.target === productDetailModal) {
+                    closeDetailModalBtn.click();
+                }
+            });
+
+            // --- Fungsi untuk Modal Pembayaran ---
+            openPaymentModalBtn.addEventListener('click', () => {
+                const projectName = openPaymentModalBtn.getAttribute('data-project-name');
+                qrisProjectName.textContent = projectName;
+                
+                // Buat link WhatsApp dengan pesan otomatis
+                const waPhoneNumber = '6281234567890'; // Ganti dengan nomor WhatsApp Anda
+                const waMessage = `Halo, saya sudah membayar project *${projectName}* melalui QRIS. Mohon segera diproses. Terima kasih.`;
+                const waLink = `https://wa.me/${waPhoneNumber}?text=${encodeURIComponent(waMessage)}`;
+                confirmWaBtn.href = waLink;
+
+                // Tutup modal detail, buka modal pembayaran
+                closeDetailModalBtn.click();
+                
+                paymentModal.classList.remove('hidden');
+                paymentModal.classList.add('flex', 'opacity-100');
+                setTimeout(() => {
+                    paymentModal.querySelector('.modal-content').classList.add('is-visible');
+                }, 310);
+            });
+            
+            closePaymentModalBtn.addEventListener('click', () => {
+                paymentModal.querySelector('.modal-content').classList.remove('is-visible');
+                setTimeout(() => {
+                    paymentModal.classList.remove('flex', 'opacity-100');
+                    paymentModal.classList.add('hidden');
+                }, 300);
+            });
+
+            paymentModal.addEventListener('click', (e) => {
+                if (e.target === paymentModal) {
+                    closePaymentModalBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
